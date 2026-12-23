@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.5 -4.5 32 32" width="1024" height="1024">
-<style>path{fill:none;stroke:#ffffff}.f{fill:#ffffff;stroke:none}</style>
-<rect x="-4.5" y="-4.5" width="32" height="32" fill="#000000"/>
-<g transform="translate(0 0)"><path d="M0 .5H10M0 2.5H10M0 4.5H10"/></g><g transform="translate(11 0)"><path class="f" d="M0 0H1.324L5 4.237L8.676 0H10L5.662 5H4.338Z"/></g><g transform="translate(22 0)"><path d="M.5 0V5"/></g>
-<g transform="translate(0 6)"><path d="M7 .5H.5V4.5H7"/></g><g transform="translate(8 6)"><path d="M0 .5H7M3.5 .5V5"/></g><g transform="translate(16 6)"><path d="M0 .5H7M0 2.5H7M0 4.5H7"/></g>
-<g transform="translate(0 12)"><path d="M.5 .5H8.5L9.5 1.5V3.5L8.5 4.5H.5Z"/></g><g transform="translate(11 12)"><circle class="f" cx=".5" cy="4.5" r=".5"/></g><g transform="translate(13 12)"><path d="M.5 5V.5H9.5V2.5H.5"/></g>
-<g transform="translate(0 18)"><path class="f" d="M0 5H1.158L3.5 0.991L5.842 5H7L4.079 0H2.921Z"/></g><g transform="translate(8 18)"><path d="M7 .5H.5V4.5H6.5V2.5H3.5"/></g><g transform="translate(16 18)"><path d="M0 .5H7M0 2.5H7M0 4.5H7"/></g>
-</svg>

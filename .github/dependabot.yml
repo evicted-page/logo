@@ -2,9 +2,8 @@ version: 2
 updates:
   - package-ecosystem: bun
     directories:
-      - "/designs/kick/versions/lines"
-      - "/designs/letter-block/versions/lines"
       - "/designs/loose-dot/versions/mono"
+      - "/designs/open-door/versions/lines"
     schedule:
       interval: cron
       cronjob: "17 9 1,15 * *"

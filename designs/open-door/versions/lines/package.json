@@ -1,8 +1,8 @@
 {
-  "name": "kick-lines",
+  "name": "open-door-lines",
   "private": true,
   "type": "module",
-  "description": "An E made of loose lines, kicked out by a foot",
+  "description": "An E outside an open door, both slanted at the same angle",
   "scripts": {
     "build": "bun index.js"
   },
