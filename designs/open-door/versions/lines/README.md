@@ -17,7 +17,8 @@ bun run build
 | `zoom-dark.svg` / `zoom-dark.png` | with a margin, on black |
 | `zoom-light.svg` / `zoom-light.png` | with a margin, on white |
 | `zoom-transparent.svg` / `zoom-transparent.png` | with a margin, transparent |
+| `favicon.svg` | thicker lines for browser tabs, black or white to match the browser theme |
 
-The lines are thin, so use it at 32px or larger.
+The lines are thin, so use `favicon.svg` below 32px.
 
-The settings at the top of `index.js` control the line width (`W`), how far the door is open (`A`), the doorway (`D`), the page and its fold (`P`) and the margin (`PAD`).
+The settings at the top of `index.js` control the line width (`W`, and `BOLD` for the favicon), how far the door is open (`A`), the doorway (`D`), the page and its fold (`P`) and the margin (`PAD`).
