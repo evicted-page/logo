@@ -2,7 +2,7 @@
   "name": "open-door-lines",
   "private": true,
   "type": "module",
-  "description": "An E outside an open door, both slanted at the same angle",
+  "description": "An E outside an open door that is also a page with a folded corner",
   "scripts": {
     "build": "bun index.js"
   },

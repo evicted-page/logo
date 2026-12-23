@@ -1,33 +1,37 @@
-// Open door: an E at the top left, out of the open door at the bottom right. The E's arms and
-// the door leaf are slanted by the same angle, so the two read as one mark.
+// Open door: an E at the top left, out of the open door at the bottom right. The door is also a
+// page, with its corner folded. The E's arms and the page are slanted by the same angle.
 import { Resvg } from '@resvg/resvg-js'
 import { writeFileSync } from 'fs'
 
 const at = p => new URL(p, import.meta.url)
 const n = v => +v.toFixed(2)
-const W = 60                              // line width
-const A = 24                              // how far the door is open, and the slant of the E, in degrees
-const E = { w: 340, h: 500 }              // the E, at 0 0
-const D = { x: 480, y: 320, w: 460, h: 560, leaf: 290 } // doorway, and the width of its open leaf
-const PAD = .22                           // margin of the zoom renders, as a share of the mark
+const W = 30                                 // line width
+const A = 24                                 // how far the door is open, and the slant of the E, in degrees
+const E = { w: 340, h: 500 }                 // the E, at 0 0
+const D = { x: 495, y: 335, w: 430, h: 545 } // doorway, measured to the middle of its lines
+const P = { w: 285, fold: 105 }              // the page: its width and how much of the corner is folded
+const PAD = .2                               // margin of the zoom renders, as a share of the mark
 
-// slanted parts are flat shapes pushed down by skewY, which keeps every end and join upright.
-// T is the height a line needs there to come out W thick
-const slope = Math.tan(A * Math.PI / 180), T = n(W / Math.cos(A * Math.PI / 180))
+const slope = Math.tan(A * Math.PI / 180), T = W / Math.cos(A * Math.PI / 180)
+// the E is a flat shape pushed down by skewY, so its arms end upright. T keeps them W thick
 const bar = (x, y, w, h) => `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`
 const e = bar(0, 0, W, E.h) + [0, (E.h - T) / 2, E.h - T].map(y => bar(0, y, E.w, T)).join('')
-const leaf = bar(0, 0, W, D.h) + bar(D.leaf - W, 0, W, D.h) + bar(0, 0, D.leaf, T) + bar(0, D.h - T, D.leaf, T)
-const frame = bar(0, 0, D.w, W) + bar(D.w - W, 0, W, D.h)
-const mark = `<path transform="skewY(${A})" d="${e}"/>
-<g transform="translate(${D.x} ${D.y})"><path d="${frame}"/><path transform="skewY(${A})" d="${leaf}"/></g>`
+// a line through points on the page, given flat and measured from the hinge
+const page = (...pts) => 'M' + pts.map(([x, y]) => `${n(D.x + x)} ${n(D.y + y + x * slope)}`).join('L')
+const c = P.w - P.fold
+const door = `M${D.x} ${D.y + D.h}V${D.y}H${D.x + D.w}V${D.y + D.h}` +
+  page([0, 0], [c, 0], [P.w, P.fold], [P.w, D.h], [0, D.h], [0, 0]) + page([c, 0], [c, P.fold], [P.w, P.fold])
+const mark = `<path transform="skewY(${A})" d="${e}" stroke="none"/>
+<path d="${door}" fill="none" stroke-width="${W}" stroke-miterlimit="10"/>`
 
-const w = D.x + D.w, h = D.y + D.h + D.leaf * slope, side = Math.max(w, h)
+// square the mark fits in, measured from a render
+const b = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><g stroke="#000">${mark}</g></svg>`).innerBBox()
 const box = pad => {
-  const s = Math.ceil(side * (1 + 2 * pad))
-  return [n((w - s) / 2), n((h - s) / 2), s, s]
+  const s = Math.ceil(Math.max(b.width, b.height) * (1 + 2 * pad))
+  return [n(b.x + (b.width - s) / 2), n(b.y + (b.height - s) / 2), s, s]
 }
 const svg = ({ bg, ink }, [x, y, w, h]) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">
-${bg ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>\n` : ''}<g fill="${ink}">
+${bg ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>\n` : ''}<g fill="${ink}" stroke="${ink}">
 ${mark}
 </g>
 </svg>`
