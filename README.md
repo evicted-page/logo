@@ -12,3 +12,9 @@ bun run build
 | version | |
 | --- | --- |
 | [mono](designs/loose-dot/versions/mono) | <img src="designs/loose-dot/versions/mono/logo-dark.png" width="320" alt="Loose dot, mono"> |
+
+## letter-block
+
+| version | |
+| --- | --- |
+| [lines](designs/letter-block/versions/lines) | <img src="designs/letter-block/versions/lines/zoom-dark.png" width="320" alt="Letter block, lines"> |

@@ -1,0 +1,12 @@
+{
+  "name": "letter-block-lines",
+  "private": true,
+  "type": "module",
+  "description": "A square of lines that turns out to spell evicted.page",
+  "scripts": {
+    "build": "bun index.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
