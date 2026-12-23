@@ -18,3 +18,9 @@ bun run build
 | version | |
 | --- | --- |
 | [lines](designs/letter-block/versions/lines) | <img src="designs/letter-block/versions/lines/zoom-dark.png" width="320" alt="Letter block, lines"> |
+
+## kick
+
+| version | |
+| --- | --- |
+| [lines](designs/kick/versions/lines) | <img src="designs/kick/versions/lines/zoom-dark.png" width="320" alt="Kick, lines"> |

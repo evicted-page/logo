@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-91 -94.5 1265 1265" width="1265" height="1265">
+<rect x="-91" y="-94.5" width="1265" height="1265" fill="#000000"/>
+<g stroke="#ffffff"><g fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+<path transform="translate(110 130) rotate(-14)" d="M0 0V400M70 0H268M70 200H196M70 400H268"/>
+<path transform="translate(505 605) rotate(24)" d="M0 -200V200M70 -200C115 -200 132 -160 153 -115C180 -55 217 -30 282 -30H490M70 200H122C192 200 202 155 272 155H490"/>
+</g></g>
+</svg>

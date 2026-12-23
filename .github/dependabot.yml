@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: bun
     directories:
+      - "/designs/kick/versions/lines"
       - "/designs/letter-block/versions/lines"
       - "/designs/loose-dot/versions/mono"
     schedule:

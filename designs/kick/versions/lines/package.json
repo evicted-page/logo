@@ -1,0 +1,12 @@
+{
+  "name": "kick-lines",
+  "private": true,
+  "type": "module",
+  "description": "An E made of loose lines, kicked out by a foot",
+  "scripts": {
+    "build": "bun index.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
