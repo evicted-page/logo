@@ -1,0 +1,14 @@
+{
+  "name": "loose-dot-mono",
+  "private": true,
+  "type": "module",
+  "description": "A solid disc sliced into an e, with its dot broken loose, in black and white",
+  "scripts": {
+    "build": "bun index.js"
+  },
+  "dependencies": {
+    "@fontsource/inter-tight": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "opentype.js": "2.0.0"
+  }
+}
