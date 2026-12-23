@@ -2,9 +2,9 @@
 
 <img src="zoom-dark.png" width="320" alt="Open door, dark"> <img src="zoom-light.png" width="320" alt="Open door, light">
 
-An E at the top left, out of the open door at the bottom right. The door is also a page with its corner folded, so the mark says both halves of the name. The arms of the E and the page are slanted by the same 24 degrees, and every line is the same thin width. Black and white only, like the site.
+A door standing open, and the door is a page with its corner folded. One thin line width throughout, black and white only, like the site.
 
-The E is a flat shape pushed down with `skewY`, which keeps the ends of its arms upright. The script measures the finished mark and centres it in its square. [resvg](https://github.com/thx/resvg-js) renders the PNGs.
+The page hangs from the left side of the doorway and swings out by 24 degrees. The script works out the mark's outer edges and centres it in its square. [resvg](https://github.com/thx/resvg-js) renders the PNGs.
 
 ```sh
 bun install
@@ -20,4 +20,4 @@ bun run build
 
 The lines are thin, so use it at 32px or larger.
 
-The settings at the top of `index.js` control the line width (`W`), the angle (`A`), the size of the E (`E`), the place and size of the doorway (`D`), the page and its fold (`P`) and the margin (`PAD`).
+The settings at the top of `index.js` control the line width (`W`), how far the door is open (`A`), the doorway (`D`), the page and its fold (`P`) and the margin (`PAD`).
